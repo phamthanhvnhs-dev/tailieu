@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>DocManager - Quản lý tài liệu</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+</head>
+<body>
+
+    <header class="app-header">
+        <div class="logo-area">
+            <span class="material-icons">folder_managed</span>
+            <h1>DocManager</h1>
+        </div>
+        <button id="btn-open-modal" class="btn-primary-circle">
+            <span class="material-icons">add</span>
+        </button>
+    </header>
+
+    <main class="app-container">
+        <section class="dashboard-summary">
+            <div class="summary-card">
+                <span class="num" id="total-docs">0</span>
+                <span class="lbl">Tài liệu</span>
+            </div>
+            <div class="summary-card alert">
+                <span class="num" id="critical-updates">0</span>
+                <span class="lbl">Khẩn cấp</span>
+            </div>
+        </section>
+
+        <section class="doc-section">
+            <h2 class="section-title">Danh sách tài liệu</h2>
+            <div id="doc-list" class="doc-list">
+                <div class="empty-state">
+                    <span class="material-icons">description</span>
+                    <p>Chưa có tài liệu nào được lưu hành.</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <div id="doc-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="modal-title">Thêm Tài Liệu Mới</h3>
+                <span class="material-icons btn-close" id="btn-close-modal">close</span>
+            </div>
+            <form id="doc-form">
+                <input type="hidden" id="doc-id">
+                
+                <div class="form-group">
+                    <label for="doc-name">Tên tài liệu / Quy trình</label>
+                    <input type="text" id="doc-name" required placeholder="Ví dụ: SOP Khai thác dòng trực thăng">
+                </div>
+
+                <div class="form-group">
+                    <label for="doc-code">Mã hiệu tài liệu</label>
+                    <input type="text" id="doc-code" required placeholder="Ví dụ: VNHS-SOP-2026">
+                </div>
+
+                <div class="form-group row">
+                    <div>
+                        <label for="doc-version">Phiên bản (Ver)</label>
+                        <input type="text" id="doc-version" required placeholder="1.0">
+                    </div>
+                    <div>
+                        <label for="doc-priority">Mức độ thông báo</label>
+                        <select id="doc-priority">
+                            <option value="low">Thấp (Chỉ lưu trữ)</option>
+                            <option value="medium">Trung bình (Đọc khi có thời gian)</option>
+                            <option value="high">Cao (Cần cập nhật ngay)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="doc-desc">Nội dung tóm tắt / Thay đổi</label>
+                    <textarea id="doc-desc" rows="3" placeholder="Mô tả ngắn gọn nội dung hoặc các điểm mới cập nhật..."></textarea>
+                </div>
+
+                <button type="submit" class="btn-submit" id="btn-submit-form">Lưu dữ liệu</button>
+            </form>
+        </div>
+    </div>
+
+    <div id="toast-container" class="toast-container"></div>
+
+    <script src="app.js"></script>
+</body>
+</html>
